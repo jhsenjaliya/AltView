@@ -1,22 +1,59 @@
-const controls = document.querySelector("#demo .segments");
-const layoutButtons = controls.querySelectorAll("button[data-layout]");
-const captures = document.querySelectorAll("#demo [data-capture]");
+const exampleControls = document.querySelector("[data-example-controls]");
+const layoutControls = document.querySelector("[data-layout-controls]");
+const exampleButtons = exampleControls.querySelectorAll("button");
+const layoutButtons = layoutControls.querySelectorAll("button");
+const examples = document.querySelectorAll("[data-example]");
+let selectedExample = examples[0];
+let selectedLayout = "right";
 
-function showLayout(layout) {
+function renderComparison() {
+  const captures = [...selectedExample.querySelectorAll("[data-capture]")];
+  const captureByLayout = new Map(captures.map((capture) => [capture.dataset.capture, capture]));
+
+  if (!captureByLayout.has(selectedLayout)) {
+    selectedLayout = "right";
+  }
+
+  for (const example of examples) {
+    example.hidden = example !== selectedExample;
+  }
+
+  for (const button of exampleButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.exampleButton === selectedExample.dataset.example));
+  }
+
   for (const button of layoutButtons) {
-    button.setAttribute("aria-pressed", String(button.dataset.layout === layout));
+    const capture = captureByLayout.get(button.dataset.layout);
+    button.hidden = !capture;
+    button.setAttribute("aria-pressed", String(button.dataset.layout === selectedLayout));
+    if (capture) {
+      button.setAttribute("aria-controls", capture.id);
+    } else {
+      button.removeAttribute("aria-controls");
+    }
   }
 
   for (const capture of captures) {
-    const selected = capture.dataset.capture === layout;
+    const selected = capture.dataset.capture === selectedLayout;
     capture.hidden = !selected;
     capture.classList.toggle("is-selected", selected);
   }
 }
 
-for (const button of layoutButtons) {
-  button.addEventListener("click", () => showLayout(button.dataset.layout));
+for (const button of exampleButtons) {
+  button.addEventListener("click", () => {
+    selectedExample = document.getElementById(button.getAttribute("aria-controls"));
+    renderComparison();
+  });
 }
 
-showLayout("altview");
-controls.hidden = false;
+for (const button of layoutButtons) {
+  button.addEventListener("click", () => {
+    selectedLayout = button.dataset.layout;
+    renderComparison();
+  });
+}
+
+renderComparison();
+exampleControls.hidden = false;
+layoutControls.hidden = false;

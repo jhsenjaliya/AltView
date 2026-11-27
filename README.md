@@ -1,6 +1,14 @@
 # AltView website
 
-A static GitHub Pages site introducing the AltView Chrome extension. The layout comparison uses two signed-out Chrome captures of the same live Google Search results page for “pitch vc,” taken at 1600 × 950 with AltView off and on.
+A static GitHub Pages site introducing the AltView Chrome extension.
+
+The comparisons use signed-out live Google Search screenshots at 1600 × 950. Each example holds the search page and viewport constant across layout settings.
+
+| Search | Captured states |
+| --- | --- |
+| [How solar panels work](https://www.google.com/search?q=how+solar+panels+work&hl=en) | Stacked, AI Overview right, AI Overview left |
+| [Why do cats purr?](https://www.google.com/search?q=why+do+cats+purr&hl=en) | Stacked, AI Overview right, People also ask in a Tools dropdown |
+| [Marie Curie](https://www.google.com/search?q=Marie+Curie&hl=en) | Stacked and AI Overview right, both with the native biography cards |
 
 Serve the repository root locally with `python3 -m http.server 8000` and open `http://localhost:8000`.
 

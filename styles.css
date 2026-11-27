@@ -110,15 +110,17 @@ h1 em, .vision-heading h2 em { color: var(--purple); font-weight: 400; }
 .demo-bar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
+  gap: 9px 12px;
   padding: 11px 16px;
   background: #302044;
   color: var(--white);
   border-radius: 17px 17px 0 0;
 }
-.demo-bar h3 { margin: 0; font-size: .875rem; }
-.segments { display: flex; flex: none; align-items: center; gap: 3px; padding: 3px; border-radius: 8px; background: #48375d; }
+.demo-bar h3 { margin: 0; font-size: 1rem; }
+.demo-bar [data-layout-controls] { flex-basis: 100%; }
+.segments { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; padding: 3px; border-radius: 8px; background: #48375d; }
 .demo-bar button {
   border: 0;
   padding: 6px 10px;
@@ -138,11 +140,24 @@ h1 em, .vision-heading h2 em { color: var(--purple); font-weight: 400; }
   border-radius: 0 0 17px 17px;
   background: var(--white);
 }
+.example + .example { border-top: 1px solid var(--line); }
+.example[hidden] + .example, .capture[hidden] + .capture { border-top: 0; }
+.example-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.example-heading h4 { margin: 0; font-size: 1rem; }
+.example-heading a { color: var(--purple); font-size: .875rem; text-underline-offset: 3px; }
 .capture + .capture { border-top: 1px solid var(--line); }
-.capture[hidden] + .capture { border-top: 0; }
 .capture a { display: block; text-underline-offset: 3px; }
 .capture img { display: block; width: 100%; height: auto; }
-.capture span { display: block; padding: 8px 14px 11px; color: var(--purple); font-size: .875rem; }
+.capture a > span { display: block; padding: 8px 14px 0; color: var(--purple); font-size: .875rem; }
+.capture-note { margin: 0; padding: 6px 14px 12px; color: var(--muted); line-height: 1.5; }
 
 @media (prefers-reduced-motion: no-preference) {
   .capture.is-selected { animation: reveal-capture 180ms ease-out; }

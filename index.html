@@ -60,34 +60,109 @@
             <p class="eyebrow">First supported site</p>
             <h2 id="search-title">Google Search, <em>side by side.</em></h2>
           </div>
-          <p>On a wide laptop or desktop display, AI Overview, regular links, and related sections can be spread down one column while the space beside it goes unused. <a href="https://support.google.com/websearch/answer/16011537">Google’s AI Mode</a> is a separate search experience. AltView lets you keep the overview and links in view together on the All results tab.</p>
+          <p>On a wide laptop or desktop display, AI Overview, regular links, and related sections can be spread down one column while the space beside it goes unused. <a href="https://support.google.com/websearch/answer/16011537">Google’s AI Mode</a> is a separate search experience. When Google provides an AI Overview, AltView can place it beside the regular links on the All results tab. Read the summary, open its sources, or browse the original results.</p>
         </div>
         <figure class="demo" id="demo" aria-labelledby="demo-title">
           <div class="demo-bar">
-            <h3 id="demo-title">Compare the same search</h3>
-            <div class="segments" role="group" aria-label="Search layout" hidden>
-              <button type="button" data-layout="stacked" aria-pressed="false" aria-controls="capture-stacked">Stacked</button>
-              <button type="button" data-layout="altview" aria-pressed="true" aria-controls="capture-altview">AltView</button>
+            <h3 id="demo-title">Compare real Google searches</h3>
+            <div class="segments" role="group" aria-label="Search example" data-example-controls hidden>
+              <button type="button" data-example-button="solar" aria-controls="example-solar" aria-pressed="false">How solar panels work</button>
+              <button type="button" data-example-button="cats" aria-controls="example-cats" aria-pressed="false">Why do cats purr?</button>
+              <button type="button" data-example-button="curie" aria-controls="example-curie" aria-pressed="false">Marie Curie</button>
+            </div>
+            <div class="segments" role="group" aria-label="Search layout" data-layout-controls hidden>
+              <button type="button" data-layout="stacked" aria-pressed="false">Stacked</button>
+              <button type="button" data-layout="right" aria-pressed="false">AltView · right</button>
+              <button type="button" data-layout="left" aria-pressed="false">AltView · left</button>
+              <button type="button" data-layout="tools" aria-pressed="false">Tools dropdown</button>
             </div>
           </div>
 
           <div class="captures">
-            <div class="capture" id="capture-altview" data-capture="altview">
-              <a href="./assets/google-search-altview.webp">
-                <img src="./assets/google-search-altview.webp" width="1600" height="950" loading="lazy"
-                     alt="With AltView on, regular Google Search results appear on the left, with AI Overview and People also ask on the right.">
-                <span>View full-size AltView screenshot</span>
-              </a>
-            </div>
-            <div class="capture" id="capture-stacked" data-capture="stacked">
-              <a href="./assets/google-search-stacked.webp">
-                <img src="./assets/google-search-stacked.webp" width="1600" height="950" loading="lazy"
-                     alt="With AltView off, images and related questions fill most of the first screen. The AI Overview is farther down the page.">
-                <span>View full-size stacked screenshot</span>
-              </a>
-            </div>
+            <section class="example" id="example-solar" data-example="solar" aria-labelledby="example-solar-title">
+              <div class="example-heading">
+                <h4 id="example-solar-title">How solar panels work</h4>
+                <a href="https://www.google.com/search?q=how+solar+panels+work&amp;hl=en">Run this Google search</a>
+              </div>
+              <div class="capture" id="solar-stacked" data-capture="stacked">
+                <a href="./assets/google-search-solar-stacked.webp">
+                  <img src="./assets/google-search-solar-stacked.webp" width="1600" height="950" loading="lazy"
+                       alt="Google’s AI Overview and its source cards take up the first screen. The regular search results are farther down.">
+                  <span>View full-size screenshot <span class="capture-name">· Stacked</span></span>
+                </a>
+                <p class="capture-note">Google’s AI Overview and its source cards take up the first screen. The regular search results are farther down.</p>
+              </div>
+              <div class="capture" id="solar-right" data-capture="right">
+                <a href="./assets/google-search-solar-right.webp">
+                  <img src="./assets/google-search-solar-right.webp" width="1600" height="950" loading="lazy"
+                       alt="The same AI Overview sits to the right of the regular links and videos.">
+                  <span>View full-size screenshot <span class="capture-name">· AltView · right</span></span>
+                </a>
+                <p class="capture-note">The same AI Overview sits to the right of the regular links and videos.</p>
+              </div>
+              <div class="capture" id="solar-left" data-capture="left">
+                <a href="./assets/google-search-solar-left.webp">
+                  <img src="./assets/google-search-solar-left.webp" width="1600" height="950" loading="lazy"
+                       alt="The AI Overview sits on the left. Regular links and videos are on the right.">
+                  <span>View full-size screenshot <span class="capture-name">· AltView · left</span></span>
+                </a>
+                <p class="capture-note">The AI Overview sits on the left. Regular links and videos are on the right.</p>
+              </div>
+            </section>
+            <section class="example" id="example-cats" data-example="cats" aria-labelledby="example-cats-title">
+              <div class="example-heading">
+                <h4 id="example-cats-title">Why do cats purr?</h4>
+                <a href="https://www.google.com/search?q=why+do+cats+purr&amp;hl=en">Run this Google search</a>
+              </div>
+              <div class="capture" id="cats-stacked" data-capture="stacked">
+                <a href="./assets/google-search-cats-stacked.webp">
+                  <img src="./assets/google-search-cats-stacked.webp" width="1600" height="950" loading="lazy"
+                       alt="Google places the AI Overview above the first regular result and People also ask.">
+                  <span>View full-size screenshot <span class="capture-name">· Stacked</span></span>
+                </a>
+                <p class="capture-note">Google places the AI Overview above the first regular result and People also ask.</p>
+              </div>
+              <div class="capture" id="cats-right" data-capture="right">
+                <a href="./assets/google-search-cats-right.webp">
+                  <img src="./assets/google-search-cats-right.webp" width="1600" height="950" loading="lazy"
+                       alt="More regular links fit on the first screen, with the AI Overview and its citations beside them.">
+                  <span>View full-size screenshot <span class="capture-name">· AltView · right</span></span>
+                </a>
+                <p class="capture-note">More regular links fit on the first screen, with the AI Overview and its citations beside them.</p>
+              </div>
+              <div class="capture" id="cats-tools" data-capture="tools">
+                <a href="./assets/google-search-cats-tools.webp">
+                  <img src="./assets/google-search-cats-tools.webp" width="1600" height="950" loading="lazy"
+                       alt="People also ask opens from the toolbar while the regular results remain visible.">
+                  <span>View full-size screenshot <span class="capture-name">· Tools dropdown</span></span>
+                </a>
+                <p class="capture-note">People also ask opens from the toolbar while the regular results remain visible.</p>
+              </div>
+            </section>
+            <section class="example" id="example-curie" data-example="curie" aria-labelledby="example-curie-title">
+              <div class="example-heading">
+                <h4 id="example-curie-title">Marie Curie</h4>
+                <a href="https://www.google.com/search?q=Marie+Curie&amp;hl=en">Run this Google search</a>
+              </div>
+              <div class="capture" id="curie-stacked" data-capture="stacked">
+                <a href="./assets/google-search-curie-stacked.webp">
+                  <img src="./assets/google-search-curie-stacked.webp" width="1600" height="950" loading="lazy"
+                       alt="Google’s biography cards, Wikipedia result and native Overview are in view. AI Overview is farther down.">
+                  <span>View full-size screenshot <span class="capture-name">· Stacked</span></span>
+                </a>
+                <p class="capture-note">Google’s biography cards, Wikipedia result and native Overview are in view. AI Overview is farther down.</p>
+              </div>
+              <div class="capture" id="curie-right" data-capture="right">
+                <a href="./assets/google-search-curie-right.webp">
+                  <img src="./assets/google-search-curie-right.webp" width="1600" height="950" loading="lazy"
+                       alt="The biography cards remain above the columns. Wikipedia and NobelPrize.org links sit beside AI Overview.">
+                  <span>View full-size screenshot <span class="capture-name">· AltView · right</span></span>
+                </a>
+                <p class="capture-note">The biography cards remain above the columns. Wikipedia and NobelPrize.org links sit beside AI Overview.</p>
+              </div>
+            </section>
           </div>
-          <figcaption>Same Google Search page for “pitch vc,” captured in Chrome at the same window size with AltView off and on.</figcaption>
+          <figcaption>Live Google results captured at the same desktop window size for each comparison. Results and AI Overview availability can vary.</figcaption>
         </figure>
       </div>
     </section>
