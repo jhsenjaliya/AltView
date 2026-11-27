@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f1ff">
-  <meta name="description" content="Explore AltView’s vision for Google Search. Keep results and AI Overview in view, choose a side, and open related questions when you need them.">
-  <meta property="og:title" content="AltView — A little more room to search">
-  <meta property="og:description" content="Try a side-by-side Google Search layout in an interactive AltView demo.">
-  <title>AltView — A little more room to search</title>
+  <meta name="description" content="AltView lets you tailor supported website layouts in Chrome for the way you work, starting with Google Search.">
+  <meta property="og:title" content="AltView — A view that works for you">
+  <meta property="og:description" content="Explore the case for user-controlled website layouts and try AltView’s alternate view for Google Search.">
+  <title>AltView — A view that works for you</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script src="./demo.js" defer></script>
@@ -17,33 +17,66 @@
   <header class="site-header frame" id="top">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AltView</a>
     <nav aria-label="Main">
-      <a href="#vision">The vision</a>
+      <a href="#vision">The principle</a>
       <a class="nav-demo" href="#demo">Try the demo</a>
     </nav>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="frame hero-copy">
+        <p class="eyebrow">A Chrome extension for personal layouts</p>
+        <h1 id="hero-title">A view that<br> works for <em>you.</em></h1>
+        <p class="intro">Website teams decide how a page looks by default. AltView lets you adjust supported layouts in your own browser for the work you do there.</p>
+        <a class="hero-demo" href="#demo">Try the Google Search demo</a>
+      </div>
+    </section>
+
+    <section class="vision frame" id="vision" aria-labelledby="vision-title">
+      <div class="vision-heading">
+        <h2 id="vision-title">Same website.<br> <em>Different jobs.</em></h2>
+        <p>A website team has to design for many visitors at once. The layout that helps someone get oriented may take extra scrolling and switching for someone who already knows the site and uses it every day.</p>
+      </div>
+      <div class="principles">
+        <article>
+          <h3>First visit</h3>
+          <p>Understand what the site offers and find a clear place to start.</p>
+        </article>
+        <article>
+          <h3>Occasional visit</h3>
+          <p>Find a familiar answer or action without having to relearn the page.</p>
+        </article>
+        <article>
+          <h3>Daily work</h3>
+          <p>Keep the information and controls you use repeatedly within reach.</p>
+        </article>
+      </div>
+      <p class="principle-note"><strong>Your layout can be different.</strong> A small change for your daily workflow can be valuable even when it would be a poor default for everyone. AltView gives you that choice on supported sites, with a switch back to the original layout.</p>
+    </section>
+
+    <section class="case-study" aria-labelledby="search-title">
       <div class="frame">
-        <div class="hero-copy">
-          <p class="eyebrow"><span aria-hidden="true"></span> An alternate view for Chrome</p>
-          <h1 id="hero-title">A little more room<br> to <em>search.</em></h1>
-          <p class="intro">AltView uses the space beside Google’s results so you can read the AI Overview, scan links, and explore follow-up questions on the same page.</p>
+        <div class="vision-heading search-heading">
+          <div>
+            <p class="eyebrow">First supported site</p>
+            <h2 id="search-title">Google Search, <em>side by side.</em></h2>
+          </div>
+          <p>On a wide laptop or desktop display, a long AI Overview can push the regular links below the fold while space beside the results goes unused. <a href="https://support.google.com/websearch/answer/16011537">Google’s AI Mode</a> is a separate search experience. AltView lets you keep the overview and links in view together on the All results tab.</p>
         </div>
         <figure class="demo" id="demo" aria-labelledby="demo-title">
           <div class="demo-bar">
-            <h2 id="demo-title">The layout demo</h2>
+            <h3 id="demo-title">Try the alternate view</h3>
             <div class="segments" role="group" aria-label="Search layout">
               <button type="button" data-layout="standard" aria-pressed="false" disabled>Stacked</button>
               <button type="button" data-layout="altview" aria-pressed="true" disabled>AltView</button>
             </div>
             <div class="side-control" role="group" aria-label="AI Overview placement">
               <span>AI Overview</span>
-              <button type="button" data-side="left" aria-pressed="true" disabled>Left</button>
-              <button type="button" data-side="right" aria-pressed="false" disabled>Right</button>
+              <button type="button" data-side="left" aria-pressed="false" disabled>Left</button>
+              <button type="button" data-side="right" aria-pressed="true" disabled>Right</button>
             </div>
           </div>
 
-          <div class="preview" data-layout="altview" data-side="left">
+          <div class="preview" data-layout="altview" data-side="right">
             <div class="preview-toolbar">
               <span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <p class="search-query"><span class="search-icon" aria-hidden="true"></span><span>what makes a tidal pool?</span></p>
@@ -51,25 +84,25 @@
             </div>
             <div class="workspace">
               <section class="overview" aria-labelledby="overview-title">
-                <h3 id="overview-title"><span class="sparkle" aria-hidden="true">✦</span> AI Overview</h3>
+                <h4 id="overview-title"><span class="sparkle" aria-hidden="true">✦</span> AI Overview</h4>
                 <p>A tidal pool forms when the ocean retreats at low tide, leaving seawater trapped in hollows along a rocky shore.</p>
                 <p>Each pool becomes a small habitat for creatures such as anemones, crabs, and sea stars.</p>
               </section>
               <section class="results" aria-labelledby="results-title">
-                <h3 id="results-title">Search results</h3>
+                <h4 id="results-title">Search results</h4>
                 <article class="result">
                   <p class="result-source">Coastal Field Guide</p>
-                  <h4>How tide pools form</h4>
+                  <h5>How tide pools form</h5>
                   <p>Explore the rocky intertidal zone and the pockets of seawater left behind at low tide.</p>
                 </article>
                 <article class="result">
                   <p class="result-source">Shoreline Notes</p>
-                  <h4>Life between the tides</h4>
+                  <h5>Life between the tides</h5>
                   <p>Meet the small but resilient creatures that make their home along the coast.</p>
                 </article>
               </section>
-              <section class="questions" id="demo-questions" aria-labelledby="questions-title" hidden>
-                <h3 id="questions-title">People also ask</h3>
+              <details class="questions">
+                <summary>People also ask</summary>
                 <details>
                   <summary>When can you see a tide pool?</summary>
                   <p>Low tide exposes pools that are submerged when the tide comes in.</p>
@@ -78,44 +111,35 @@
                   <summary>What lives in a tide pool?</summary>
                   <p>Depending on the shore, you might find barnacles, small crabs, anemones, and sea stars.</p>
                 </details>
-              </section>
-            </div>
-            <div class="preview-footer">
-              <button type="button" class="questions-toggle" aria-controls="demo-questions" aria-expanded="false" disabled><span aria-hidden="true">?</span> People also ask</button>
+              </details>
             </div>
           </div>
-          <figcaption>Illustrative desktop preview with sample content. On narrow screens, the panels stack.</figcaption>
+          <figcaption>Illustration with sample results. On narrow screens, the demo stacks the panels.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="vision frame" id="vision" aria-labelledby="vision-title">
-      <div class="vision-heading">
-        <h2 id="vision-title">Make the margins <em>useful.</em></h2>
-        <p>On a wide screen, the space beside a column of results can hold the context you’d otherwise scroll past. AltView’s vision is to make that space work for the way you search.</p>
-      </div>
+    <section class="search-options frame" aria-labelledby="options-title">
+      <h2 id="options-title">What you can adjust today</h2>
       <div class="principles">
         <article>
-          <div class="principle-icon compare-icon" aria-hidden="true"><i></i><i></i></div>
-          <h3>Read side by side</h3>
-          <p>When Google shows an AI Overview, keep it beside the results so you can glance between the two.</p>
+          <h3>Place the overview</h3>
+          <p>Choose which side holds Google’s AI Overview when it appears on a supported results page.</p>
         </article>
         <article>
-          <div class="principle-icon placement-icon" aria-hidden="true"><i></i><i></i></div>
-          <h3>Choose the side</h3>
-          <p>Place the overview on the left or right. You can also switch back to Google’s layout in Site preferences.</p>
+          <h3>Place extra sections</h3>
+          <p>Put People also ask, videos and related sections in the side column, in Tools dropdowns, or in their original positions.</p>
         </article>
         <article>
-          <div class="principle-icon questions-icon" aria-hidden="true"><i></i><i></i></div>
-          <h3>Follow a question</h3>
-          <p>Open People also ask from a panel when a follow-up comes to mind, then return to scanning the results.</p>
+          <h3>Adjust the density</h3>
+          <p>Choose compact or native result text, show or hide separate AI source cards, and give the side column more room.</p>
         </article>
       </div>
     </section>
   </main>
   <footer class="site-footer frame">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AltView</a>
-    <p>An independent Chrome extension for Google Search.</p>
+    <p>An independent Chrome extension. Currently supports Google Search.</p>
     <a href="#demo">Try the demo</a>
   </footer>
 </body>
