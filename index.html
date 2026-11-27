@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f5f1ff">
   <meta name="description" content="AltView lets you tailor supported website layouts in Chrome for the way you work, starting with Google Search.">
   <meta property="og:title" content="AltView — A view that works for you">
-  <meta property="og:description" content="Explore the case for user-controlled website layouts and try AltView’s alternate view for Google Search.">
+  <meta property="og:description" content="Explore the case for user-controlled website layouts and compare Google Search layouts with AltView off and on.">
   <title>AltView — A view that works for you</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -18,7 +18,7 @@
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AltView</a>
     <nav aria-label="Main">
       <a href="#vision">The principle</a>
-      <a class="nav-demo" href="#demo">Try the demo</a>
+      <a class="nav-demo" href="#demo">Compare layouts</a>
     </nav>
   </header>
   <main id="main">
@@ -27,7 +27,7 @@
         <p class="eyebrow">A Chrome extension for personal layouts</p>
         <h1 id="hero-title">A view that<br> works for <em>you.</em></h1>
         <p class="intro">Website teams decide how a page looks by default. AltView lets you adjust supported layouts in your own browser for the work you do there.</p>
-        <a class="hero-demo" href="#demo">Try the Google Search demo</a>
+        <a class="hero-demo" href="#demo">Compare Google Search layouts</a>
       </div>
     </section>
 
@@ -60,61 +60,34 @@
             <p class="eyebrow">First supported site</p>
             <h2 id="search-title">Google Search, <em>side by side.</em></h2>
           </div>
-          <p>On a wide laptop or desktop display, a long AI Overview can push the regular links below the fold while space beside the results goes unused. <a href="https://support.google.com/websearch/answer/16011537">Google’s AI Mode</a> is a separate search experience. AltView lets you keep the overview and links in view together on the All results tab.</p>
+          <p>On a wide laptop or desktop display, AI Overview, regular links, and related sections can be spread down one column while the space beside it goes unused. <a href="https://support.google.com/websearch/answer/16011537">Google’s AI Mode</a> is a separate search experience. AltView lets you keep the overview and links in view together on the All results tab.</p>
         </div>
         <figure class="demo" id="demo" aria-labelledby="demo-title">
           <div class="demo-bar">
-            <h3 id="demo-title">Try the alternate view</h3>
-            <div class="segments" role="group" aria-label="Search layout">
-              <button type="button" data-layout="standard" aria-pressed="false" disabled>Stacked</button>
-              <button type="button" data-layout="altview" aria-pressed="true" disabled>AltView</button>
-            </div>
-            <div class="side-control" role="group" aria-label="AI Overview placement">
-              <span>AI Overview</span>
-              <button type="button" data-side="left" aria-pressed="false" disabled>Left</button>
-              <button type="button" data-side="right" aria-pressed="true" disabled>Right</button>
+            <h3 id="demo-title">Compare the same search</h3>
+            <div class="segments" role="group" aria-label="Search layout" hidden>
+              <button type="button" data-layout="stacked" aria-pressed="false" aria-controls="capture-stacked">Stacked</button>
+              <button type="button" data-layout="altview" aria-pressed="true" aria-controls="capture-altview">AltView</button>
             </div>
           </div>
 
-          <div class="preview" data-layout="altview" data-side="right">
-            <div class="preview-toolbar">
-              <span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <p class="search-query"><span class="search-icon" aria-hidden="true"></span><span>what makes a tidal pool?</span></p>
-              <span class="preview-label">Sample search</span>
+          <div class="captures">
+            <div class="capture" id="capture-altview" data-capture="altview">
+              <a href="./assets/google-search-altview.webp">
+                <img src="./assets/google-search-altview.webp" width="1600" height="950" loading="lazy"
+                     alt="With AltView on, regular Google Search results appear on the left, with AI Overview and People also ask on the right.">
+                <span>View full-size AltView screenshot</span>
+              </a>
             </div>
-            <div class="workspace">
-              <section class="overview" aria-labelledby="overview-title">
-                <h4 id="overview-title"><span class="sparkle" aria-hidden="true">✦</span> AI Overview</h4>
-                <p>A tidal pool forms when the ocean retreats at low tide, leaving seawater trapped in hollows along a rocky shore.</p>
-                <p>Each pool becomes a small habitat for creatures such as anemones, crabs, and sea stars.</p>
-              </section>
-              <section class="results" aria-labelledby="results-title">
-                <h4 id="results-title">Search results</h4>
-                <article class="result">
-                  <p class="result-source">Coastal Field Guide</p>
-                  <h5>How tide pools form</h5>
-                  <p>Explore the rocky intertidal zone and the pockets of seawater left behind at low tide.</p>
-                </article>
-                <article class="result">
-                  <p class="result-source">Shoreline Notes</p>
-                  <h5>Life between the tides</h5>
-                  <p>Meet the small but resilient creatures that make their home along the coast.</p>
-                </article>
-              </section>
-              <details class="questions">
-                <summary>People also ask</summary>
-                <details>
-                  <summary>When can you see a tide pool?</summary>
-                  <p>Low tide exposes pools that are submerged when the tide comes in.</p>
-                </details>
-                <details>
-                  <summary>What lives in a tide pool?</summary>
-                  <p>Depending on the shore, you might find barnacles, small crabs, anemones, and sea stars.</p>
-                </details>
-              </details>
+            <div class="capture" id="capture-stacked" data-capture="stacked">
+              <a href="./assets/google-search-stacked.webp">
+                <img src="./assets/google-search-stacked.webp" width="1600" height="950" loading="lazy"
+                     alt="With AltView off, images and related questions fill most of the first screen. The AI Overview is farther down the page.">
+                <span>View full-size stacked screenshot</span>
+              </a>
             </div>
           </div>
-          <figcaption>Illustration with sample results. On narrow screens, the demo stacks the panels.</figcaption>
+          <figcaption>Same Google Search page for “pitch vc,” captured in Chrome at the same window size with AltView off and on.</figcaption>
         </figure>
       </div>
     </section>
@@ -140,7 +113,7 @@
   <footer class="site-footer frame">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AltView</a>
     <p>An independent Chrome extension. Currently supports Google Search.</p>
-    <a href="#demo">Try the demo</a>
+    <a href="#demo">Compare layouts</a>
   </footer>
 </body>
 </html>
