@@ -6,7 +6,7 @@ const examples = document.querySelectorAll("[data-example]");
 let selectedExample = examples[0];
 let selectedLayout = "right";
 
-function renderComparison() {
+function renderComparison(animate = false) {
   const captures = [...selectedExample.querySelectorAll("[data-capture]")];
   const captureByLayout = new Map(captures.map((capture) => [capture.dataset.capture, capture]));
 
@@ -36,21 +36,21 @@ function renderComparison() {
   for (const capture of captures) {
     const selected = capture.dataset.capture === selectedLayout;
     capture.hidden = !selected;
-    capture.classList.toggle("is-selected", selected);
+    capture.classList.toggle("is-selected", selected && animate);
   }
 }
 
 for (const button of exampleButtons) {
   button.addEventListener("click", () => {
     selectedExample = document.getElementById(button.getAttribute("aria-controls"));
-    renderComparison();
+    renderComparison(true);
   });
 }
 
 for (const button of layoutButtons) {
   button.addEventListener("click", () => {
     selectedLayout = button.dataset.layout;
-    renderComparison();
+    renderComparison(true);
   });
 }
 

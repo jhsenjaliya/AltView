@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f1ff">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="AltView lets you tailor supported website layouts in Chrome for the way you work, starting with Google Search.">
-  <meta property="og:title" content="AltView — A view that works for you">
+  <meta property="og:title" content="AltView — Your search. Your layout.">
   <meta property="og:description" content="Explore the case for user-controlled website layouts and compare Google Search layouts with AltView off and on.">
-  <title>AltView — A view that works for you</title>
+  <title>AltView — Your search. Your layout.</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script src="./demo.js" defer></script>
@@ -23,57 +23,23 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="frame hero-copy">
-        <p class="eyebrow">A Chrome extension for personal layouts</p>
-        <h1 id="hero-title">A view that<br> works for <em>you.</em></h1>
-        <p class="intro">Website teams decide how a page looks by default. AltView lets you adjust supported layouts in your own browser for the work you do there.</p>
-        <a class="hero-demo" href="#demo">Compare Google Search layouts</a>
-      </div>
-    </section>
-
-    <section class="vision frame" id="vision" aria-labelledby="vision-title">
-      <div class="vision-heading">
-        <h2 id="vision-title">Same website.<br> <em>Different jobs.</em></h2>
-        <p>A website team has to design for many visitors at once. The layout that helps someone get oriented may take extra scrolling and switching for someone who already knows the site and uses it every day.</p>
-      </div>
-      <div class="principles">
-        <article>
-          <h3>First visit</h3>
-          <p>Understand what the site offers and find a clear place to start.</p>
-        </article>
-        <article>
-          <h3>Occasional visit</h3>
-          <p>Find a familiar answer or action without having to relearn the page.</p>
-        </article>
-        <article>
-          <h3>Daily work</h3>
-          <p>Keep the information and controls you use repeatedly within reach.</p>
-        </article>
-      </div>
-      <p class="principle-note"><strong>Your layout can be different.</strong> A small change for your daily workflow can be valuable even when it would be a poor default for everyone. AltView gives you that choice on supported sites, with a switch back to the original layout.</p>
-    </section>
-
-    <section class="case-study" aria-labelledby="search-title">
       <div class="frame">
-        <div class="vision-heading search-heading">
-          <div>
-            <p class="eyebrow">First supported site</p>
-            <h2 id="search-title">Google Search, <em>side by side.</em></h2>
-          </div>
-          <p>On a wide laptop or desktop display, AI Overview, regular links, and related sections can be spread down one column while the space beside it goes unused. <a href="https://support.google.com/websearch/answer/16011537">Google’s AI Mode</a> is a separate search experience. When Google provides an AI Overview, AltView can place it beside the regular links on the All results tab. Read the summary, open its sources, or browse the original results.</p>
+        <div class="hero-intro">
+          <h1 id="hero-title">Your search.<br><span>Your layout.</span></h1>
+          <p>AltView is a Chrome extension that lets you view Google’s AI Overview beside the regular results. Choose which side it goes on and how related sections appear.</p>
         </div>
         <figure class="demo" id="demo" aria-labelledby="demo-title">
+          <span class="visually-hidden" id="demo-title">Compare Google Search layouts</span>
           <div class="demo-bar">
-            <h3 id="demo-title">Compare real Google searches</h3>
             <div class="segments" role="group" aria-label="Search example" data-example-controls hidden>
-              <button type="button" data-example-button="solar" aria-controls="example-solar" aria-pressed="false">How solar panels work</button>
-              <button type="button" data-example-button="cats" aria-controls="example-cats" aria-pressed="false">Why do cats purr?</button>
+              <button type="button" data-example-button="solar" aria-controls="example-solar" aria-pressed="false">Solar panels</button>
+              <button type="button" data-example-button="cats" aria-controls="example-cats" aria-pressed="false">Cats</button>
               <button type="button" data-example-button="curie" aria-controls="example-curie" aria-pressed="false">Marie Curie</button>
             </div>
             <div class="segments" role="group" aria-label="Search layout" data-layout-controls hidden>
-              <button type="button" data-layout="stacked" aria-pressed="false">Stacked</button>
-              <button type="button" data-layout="right" aria-pressed="false">AltView · right</button>
-              <button type="button" data-layout="left" aria-pressed="false">AltView · left</button>
+              <button type="button" data-layout="stacked" aria-pressed="false"><span class="layout-mark" aria-hidden="true"></span>Stacked</button>
+              <button type="button" data-layout="right" aria-pressed="false"><span class="layout-mark" aria-hidden="true"></span>Overview right</button>
+              <button type="button" data-layout="left" aria-pressed="false"><span class="layout-mark" aria-hidden="true"></span>Overview left</button>
               <button type="button" data-layout="tools" aria-pressed="false">Tools dropdown</button>
             </div>
           </div>
@@ -81,8 +47,8 @@
           <div class="captures">
             <section class="example" id="example-solar" data-example="solar" aria-labelledby="example-solar-title">
               <div class="example-heading">
-                <h4 id="example-solar-title">How solar panels work</h4>
-                <a href="https://www.google.com/search?q=how+solar+panels+work&amp;hl=en">Run this Google search</a>
+                <h2 id="example-solar-title">How solar panels work</h2>
+                <a href="https://www.google.com/search?q=how+solar+panels+work&amp;hl=en">Open in Google</a>
               </div>
               <div class="capture" id="solar-stacked" data-capture="stacked">
                 <a href="./assets/google-search-solar-stacked.webp">
@@ -94,9 +60,9 @@
               </div>
               <div class="capture" id="solar-right" data-capture="right">
                 <a href="./assets/google-search-solar-right.webp">
-                  <img src="./assets/google-search-solar-right.webp" width="1600" height="950" loading="lazy"
+                  <img src="./assets/google-search-solar-right.webp" width="1600" height="950" fetchpriority="high"
                        alt="The same AI Overview sits to the right of the regular links and videos.">
-                  <span>View full-size screenshot <span class="capture-name">· AltView · right</span></span>
+                  <span>View full-size screenshot <span class="capture-name">· Overview right</span></span>
                 </a>
                 <p class="capture-note">The same AI Overview sits to the right of the regular links and videos.</p>
               </div>
@@ -104,15 +70,15 @@
                 <a href="./assets/google-search-solar-left.webp">
                   <img src="./assets/google-search-solar-left.webp" width="1600" height="950" loading="lazy"
                        alt="The AI Overview sits on the left. Regular links and videos are on the right.">
-                  <span>View full-size screenshot <span class="capture-name">· AltView · left</span></span>
+                  <span>View full-size screenshot <span class="capture-name">· Overview left</span></span>
                 </a>
                 <p class="capture-note">The AI Overview sits on the left. Regular links and videos are on the right.</p>
               </div>
             </section>
             <section class="example" id="example-cats" data-example="cats" aria-labelledby="example-cats-title">
               <div class="example-heading">
-                <h4 id="example-cats-title">Why do cats purr?</h4>
-                <a href="https://www.google.com/search?q=why+do+cats+purr&amp;hl=en">Run this Google search</a>
+                <h2 id="example-cats-title">Why do cats purr?</h2>
+                <a href="https://www.google.com/search?q=why+do+cats+purr&amp;hl=en">Open in Google</a>
               </div>
               <div class="capture" id="cats-stacked" data-capture="stacked">
                 <a href="./assets/google-search-cats-stacked.webp">
@@ -126,7 +92,7 @@
                 <a href="./assets/google-search-cats-right.webp">
                   <img src="./assets/google-search-cats-right.webp" width="1600" height="950" loading="lazy"
                        alt="More regular links fit on the first screen, with the AI Overview and its citations beside them.">
-                  <span>View full-size screenshot <span class="capture-name">· AltView · right</span></span>
+                  <span>View full-size screenshot <span class="capture-name">· Overview right</span></span>
                 </a>
                 <p class="capture-note">More regular links fit on the first screen, with the AI Overview and its citations beside them.</p>
               </div>
@@ -141,8 +107,8 @@
             </section>
             <section class="example" id="example-curie" data-example="curie" aria-labelledby="example-curie-title">
               <div class="example-heading">
-                <h4 id="example-curie-title">Marie Curie</h4>
-                <a href="https://www.google.com/search?q=Marie+Curie&amp;hl=en">Run this Google search</a>
+                <h2 id="example-curie-title">Marie Curie</h2>
+                <a href="https://www.google.com/search?q=Marie+Curie&amp;hl=en">Open in Google</a>
               </div>
               <div class="capture" id="curie-stacked" data-capture="stacked">
                 <a href="./assets/google-search-curie-stacked.webp">
@@ -156,19 +122,44 @@
                 <a href="./assets/google-search-curie-right.webp">
                   <img src="./assets/google-search-curie-right.webp" width="1600" height="950" loading="lazy"
                        alt="The biography cards remain above the columns. Wikipedia and NobelPrize.org links sit beside AI Overview.">
-                  <span>View full-size screenshot <span class="capture-name">· AltView · right</span></span>
+                  <span>View full-size screenshot <span class="capture-name">· Overview right</span></span>
                 </a>
                 <p class="capture-note">The biography cards remain above the columns. Wikipedia and NobelPrize.org links sit beside AI Overview.</p>
               </div>
             </section>
           </div>
-          <figcaption>Live Google results captured at the same desktop window size for each comparison. Results and AI Overview availability can vary.</figcaption>
+          <figcaption>Real Google Search screenshots at the same desktop window size. Results and AI Overview availability can vary.</figcaption>
         </figure>
       </div>
     </section>
 
+    <section class="vision" id="vision" aria-labelledby="vision-title">
+      <div class="frame vision-grid">
+        <div class="vision-lead">
+          <h2 id="vision-title">Same website.<br><em>Different jobs.</em></h2>
+          <p>A website team designs for many visitors at once. The layout that helps someone get oriented can take extra scrolling and switching for someone who uses the site every day.</p>
+        </div>
+        <dl class="audiences">
+          <div>
+            <dt>First visit</dt>
+            <dd>Understand what the site offers and find a clear place to start.</dd>
+          </div>
+          <div>
+            <dt>Occasional visit</dt>
+            <dd>Find a familiar answer or action without having to relearn the page.</dd>
+          </div>
+          <div>
+            <dt>Daily work</dt>
+            <dd>Keep the information and controls you use repeatedly within reach.</dd>
+          </div>
+        </dl>
+        <p class="principle-note">AltView lets you make that choice in your own browser. Start with Google Search and switch back to the original layout whenever you like.</p>
+      </div>
+    </section>
+
     <section class="search-options frame" aria-labelledby="options-title">
-      <h2 id="options-title">What you can adjust today</h2>
+      <h2 id="options-title">What you can adjust</h2>
+      <p class="options-intro">When Google provides an AI Overview on the All tab, you can keep it in view with its citations and regular links. Choose the layout in AltView’s site preferences.</p>
       <div class="principles">
         <article>
           <h3>Place the overview</h3>
