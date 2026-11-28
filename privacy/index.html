@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="How the AltView Chrome extension handles information and settings.">
+  <title>Privacy policy | AltView</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header frame">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>AltView</a>
+    <nav aria-label="Main">
+      <a href="../privacy/">Privacy</a>
+      <a href="../support/">Support</a>
+    </nav>
+  </header>
+  <main class="info-page frame" id="main">
+    <h1>AltView Privacy Policy</h1>
+    <p>Effective date: November 27, 2026</p>
+    <p>This policy covers the AltView Chrome extension, version 0.1.0 and later. It is published at
+    <a href="https://jhsenjaliya.github.io/altview.github.io/privacy/">https://jhsenjaliya.github.io/altview.github.io/privacy/</a>.</p>
+    <h2>Summary</h2>
+    <p>AltView rearranges Google Search result pages inside your browser. It does not collect, send,
+    sell or share your data. It has no servers, analytics, advertising or tracking, and it makes no
+    network requests of its own.</p>
+    <h2>What AltView reads</h2>
+    <ul>
+    <li><strong>Google Search result pages.</strong> On Google Search domains only (for example <code>www.google.com</code>
+    and Google&#39;s regional domains), AltView&#39;s content script reads the structure of the page —
+    which elements are the AI Overview, the results and the extra sections, and their sizes — so it
+    can move them into columns. This happens entirely in your browser. AltView does not record,
+    store or transmit your search terms, the results or the page content.</li>
+    <li><strong>The address of your active tab.</strong> When you open the Configuration Center, AltView checks
+    whether the active tab is a Google Search page so it can preselect <code>google.com</code>. The address is
+    used for that check only and is not stored.</li>
+    </ul>
+    <p>AltView does not run on any other website.</p>
+    <h2>What AltView stores</h2>
+    <p>AltView uses Chrome&#39;s extension storage:</p>
+    <table>
+    <thead>
+    <tr>
+    <th>Storage</th>
+    <th>What is kept</th>
+    <th>Notes</th>
+    </tr>
+    </thead>
+    <tbody><tr>
+    <td><code>chrome.storage.sync</code></td>
+    <td>Your settings: on/off, per-site layout switch, AI Overview side, extra-section placement, source-card, text-size and content-space choices, plus default values for features that are switched off in this version.</td>
+    <td>If you have turned on Chrome Sync, Chrome synchronises these settings across your signed-in browsers through your Google account, under Google&#39;s privacy policy. AltView itself never receives them.</td>
+    </tr>
+    <tr>
+    <td><code>chrome.storage.session</code></td>
+    <td>For a tab where AltView stepped back after a layout problem: a status name and reason code, used for the toolbar badge.</td>
+    <td>Nothing about the page is stored. Cleared when the tab loads a new page, closes, or the browser restarts.</td>
+    </tr>
+    </tbody></table>
+    <p>AltView writes nothing to <code>chrome.storage.local</code> in this version. Settings contain no personal
+    information, page content or browsing history.</p>
+    <h2>Network requests</h2>
+    <p>AltView sends no requests to any server, including ours (we have none). Google Search pages load
+    as they normally would; AltView only rearranges what Google has already sent to your browser.</p>
+    <h2>Data sharing and sale</h2>
+    <p>We do not collect your data, so we have nothing to sell, rent or share. AltView&#39;s use of
+    information is limited to providing its single purpose — rearranging Google Search result
+    pages — and complies with the
+    <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>,
+    including the Limited Use requirements.</p>
+    <h2>Your controls</h2>
+    <ul>
+    <li>Turn AltView off with the switch in the Configuration Center; Google&#39;s own layout comes back
+    immediately.</li>
+    <li>Turn the layout off for Google only with <strong>Alternate site view</strong>.</li>
+    <li>Uninstall AltView to remove it and its local settings from your browser. If you use Chrome
+    Sync, you can manage synced data in your Google Account’s Chrome Sync settings.</li>
+    </ul>
+    <h2>Children</h2>
+    <p>AltView is a general-purpose browser tool and is not directed at children. It collects no
+    information from anyone.</p>
+    <h2>Changes</h2>
+    <p>If a future version changes what AltView reads, stores or sends, we will update this policy and
+    its effective date before that version is published, and describe the change in the release
+    notes. Any feature that would send data off your device will be off until you turn it on.</p>
+    <h2>Contact</h2>
+    <p>Questions about this policy: <a href="mailto:jaysen@apache.org">jaysen@apache.org</a>.</p>
+  </main>
+</body>
+</html>

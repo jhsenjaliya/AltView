@@ -297,3 +297,16 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: .8125rem; line-he
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
 }
+
+.info-page {
+  max-width: 740px;
+  padding-block: clamp(32px, 6vw, 64px);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.info-page h1 { margin: 0 0 16px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.12; }
+.info-page h2 { margin: 26px 0 8px; font-size: 1.25rem; line-height: 1.25; }
+.info-page p { margin: 0 0 12px; }
+.info-page a { color: var(--violet); }
+.info-page table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.info-page th, .info-page td { padding: 8px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
