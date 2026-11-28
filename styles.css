@@ -236,8 +236,7 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: .8125rem; line-he
   letter-spacing: -.04em;
 }
 .vision h2 em { color: var(--violet); }
-.vision-lead p, .principle-note { color: #51483f; line-height: 1.65; }
-.vision-lead p { max-width: 48ch; margin: 16px 0 0; }
+.vision-lead p { max-width: 52ch; margin: 16px 0 0; color: #51483f; line-height: 1.65; }
 .audiences { margin: 0; border-top: 1px solid var(--paper-line); }
 .audiences > div {
   display: grid;
@@ -248,7 +247,6 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: .8125rem; line-he
 }
 .audiences dt { font: 400 1.25rem/1.2 var(--serif); }
 .audiences dd { margin: 0; color: #51483f; line-height: 1.5; }
-.principle-note { grid-column: 1 / -1; max-width: 76ch; margin: 0; }
 
 .search-options { padding-block: clamp(40px, 6vw, 76px); }
 .search-options h2 {
@@ -278,6 +276,7 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: .8125rem; line-he
 @media (max-width: 480px) {
   .site-header { min-height: 62px; gap: 10px; }
   .nav-demo { padding-inline: 9px; }
+  .hero h1 { font-size: clamp(2.15rem, 10vw, 2.9rem); }
   [data-layout-controls] {
     display: grid;
     grid-auto-columns: minmax(0, 1fr);
