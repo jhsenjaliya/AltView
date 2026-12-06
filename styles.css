@@ -80,7 +80,23 @@ nav a:hover { text-decoration: underline; }
 .button-primary:hover { background: var(--accent-hover); text-decoration: none; }
 .button-secondary { border-color: var(--line); }
 .button-secondary:hover { background: var(--surface); }
-.site-header .button { min-height: 40px; padding-inline: 13px; }
+.chrome-mark {
+  flex: none;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--white);
+}
+.site-header nav { gap: clamp(12px, 2.5vw, 28px); }
+.site-header .button { min-height: 44px; padding-inline: 13px; }
+.header-source {
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  border-radius: 8px;
+}
+.header-source:hover { background: var(--surface); }
 
 .hero {
   display: grid;
@@ -122,7 +138,7 @@ nav a:hover { text-decoration: underline; }
   font-weight: 650;
 }
 .source-link img { flex: none; }
-.hero .source-link { margin-top: 8px; }
+
 .hero-preview {
   min-width: 0;
   margin: 0;
@@ -324,11 +340,11 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: .8125rem; line-he
   .demo-bar { padding: 8px; }
   .segments button { min-height: 40px; }
   .principles { grid-template-columns: 1fr; }
-  .site-header .nav-section { display: none; }
+  .site-header .nav-section, .header-source span { display: none; }
 }
 @media (max-width: 480px) {
   .site-header { min-height: 64px; gap: 9px; }
-  .site-header nav { gap: 9px; }
+  .site-header nav { gap: 6px; }
   .info-header { flex-wrap: wrap; padding-block: 12px; }
   .info-header nav { flex-wrap: wrap; }
   .site-header .button { font-size: .8125rem; padding-inline: 9px; }
@@ -345,6 +361,14 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: .8125rem; line-he
   .site-footer { flex-wrap: wrap; }
   .site-footer p { order: 1; width: 100%; }
   .site-footer nav { flex-wrap: wrap; }
+}
+@media (max-width: 360px) {
+  .site-header { width: calc(100% - 28px); }
+  .site-header .brand { gap: 6px; font-size: 1.1rem; }
+  .site-header .brand-mark { width: 30px; height: 30px; }
+  .site-header nav { gap: 4px; }
+  .site-header .button { gap: 5px; padding-inline: 6px; }
+  .site-header .chrome-mark { width: 18px; height: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
