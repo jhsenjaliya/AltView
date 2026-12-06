@@ -13,7 +13,9 @@
   <link rel="canonical" href="https://jhsenjaliya.github.io/AltView/">
   <title>AltView — Choose how you see the web</title>
   <link rel="icon" href="./assets/altview-icon.png" type="image/png">
+  <link rel="stylesheet" href="./vendor/juxtapose/juxtapose.css">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./vendor/juxtapose/juxtapose.js" defer></script>
   <script src="./demo.js" defer></script>
 </head>
 <body>
@@ -42,14 +44,17 @@
           <a class="button button-secondary" href="#demo">See it in action <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <figure class="hero-preview">
+      <figure class="hero-preview" data-hero-comparison>
         <div class="browser-bar">
           <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="browser-address">Google Search</span>
           <img src="./assets/altview-icon.png" width="25" height="25" alt="">
         </div>
         <img class="hero-image" src="./assets/google-search-solar-right.webp" width="1600" height="950" fetchpriority="high" alt="Google Search results on the left and AI Overview on the right in the same window.">
-        <figcaption>Search results <span aria-hidden="true">·</span> AI Overview on the right</figcaption>
+        <figcaption>
+          <span data-hero-fallback>Search results with AI Overview on the right.</span>
+          <span data-hero-instruction hidden>Drag the divider or use the arrow keys to compare layouts.</span>
+        </figcaption>
       </figure>
     </section>
 
@@ -57,7 +62,7 @@
       <div class="frame">
         <div class="section-heading">
           <h2 id="demo-title">Compare the layouts.</h2>
-          <p>Pick a search and switch between Google’s default and the views AltView adds.</p>
+          <p>Pick a search and an AltView layout. Drag the divider to compare it with Google’s default.</p>
         </div>
         <figure class="demo" aria-label="Google Search layout screenshots">
           <div class="demo-bar">
@@ -158,7 +163,7 @@
               </div>
             </section>
           </div>
-          <figcaption>Real Google Search screenshots at the same desktop window size. Results and AI Overview availability can vary.</figcaption>
+          <figcaption>Real Google Search screenshots at the same desktop window size. Results and AI Overview availability can vary. Comparison slider by <a href="https://juxtapose.knightlab.com/">Knight Lab’s JuxtaposeJS</a>.</figcaption>
         </figure>
       </div>
     </section>
@@ -222,5 +227,17 @@
       </a>
     </nav>
   </footer>
+  <template id="image-comparison-template">
+    <div class="image-comparison" hidden>
+      <div class="comparison-labels" aria-hidden="true">
+        <span>Google default</span>
+        <span data-after-label></span>
+      </div>
+      <div class="comparison-viewport">
+        <div data-juxtapose-mount></div>
+        <input class="comparison-range" type="range" min="0" max="100" value="35">
+      </div>
+    </div>
+  </template>
 </body>
 </html>

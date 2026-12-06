@@ -10,6 +10,8 @@ The comparisons use signed-out live Google Search screenshots at 1600 × 950. Ea
 | [Why do cats purr?](https://www.google.com/search?q=why+do+cats+purr&hl=en) | Stacked, AI Overview right, People also ask in a Tools dropdown |
 | [Marie Curie](https://www.google.com/search?q=Marie+Curie&hl=en) | Stacked and AI Overview right, both with the native biography cards |
 
+The before-and-after slider uses locally hosted [JuxtaposeJS 1.2.5](https://github.com/NUKnightLab/juxtapose) from Northwestern University Knight Lab. The upstream JavaScript and CSS are unmodified. See the [MPL 2.0 license](vendor/juxtapose/LICENSE).
+
 Serve the repository root locally with `python3 -m http.server 8000` and open `http://localhost:8000`.
 
 GitHub Pages publishes the root of `main`. The site uses relative asset paths so it can also be served below a URL prefix.
