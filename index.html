@@ -3,12 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="AltView gives you more control over how information is laid out on supported pages in Chrome, starting with Google Search.">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="description" content="A free Chrome extension that puts Google’s AI Overview beside the search results and lets you choose where related sections go.">
   <meta property="og:title" content="AltView — Choose how you see the web">
   <meta property="og:description" content="Choose how you see the web. See how AltView puts Google’s AI Overview and regular results side by side.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jhsenjaliya.github.io/AltView/">
+  <meta property="og:image" content="https://jhsenjaliya.github.io/AltView/assets/google-search-solar-right.webp">
+  <link rel="canonical" href="https://jhsenjaliya.github.io/AltView/">
   <title>AltView — Choose how you see the web</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/altview-icon.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
   <script src="./demo.js" defer></script>
 </head>
@@ -17,19 +21,41 @@
   <header class="site-header frame" id="top">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AltView</a>
     <nav aria-label="Main">
-      <a href="#vision">The principle</a>
-      <a class="nav-demo" href="#demo">Compare layouts</a>
+      <a class="nav-section" href="#demo">Compare layouts</a>
+      <a class="nav-section" href="#setup">How to use it</a>
+      <a class="nav-section" href="./support/">Support</a>
+      <a class="button button-primary" href="https://chromewebstore.google.com/detail/altview/gkbbeahloooapjahkdhahpfdmpfidbem">Add to Chrome <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="frame">
-        <div class="hero-intro">
-          <h1 id="hero-title">Choose how you<br><span>see the web.</span></h1>
-          <p>AltView gives you more control over how information is laid out on supported pages in your browser. Start with Google Search and choose a view that keeps the information you want together.</p>
+    <section class="hero frame" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Free Chrome extension</p>
+        <h1 id="hero-title">See Google Search <em>your way.</em></h1>
+        <p class="hero-description">Put Google’s AI Overview beside the search results so you can read the summary and scan the links together. Pick the side that works for you.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://chromewebstore.google.com/detail/altview/gkbbeahloooapjahkdhahpfdmpfidbem">Add to Chrome <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#demo">See it in action <span aria-hidden="true">↓</span></a>
         </div>
-        <figure class="demo" id="demo" aria-labelledby="demo-title">
-          <span class="visually-hidden" id="demo-title">Compare Google Search layouts</span>
+      </div>
+      <figure class="hero-preview">
+        <div class="browser-bar">
+          <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="browser-address">Google Search</span>
+          <img src="./assets/altview-icon.png" width="25" height="25" alt="">
+        </div>
+        <img class="hero-image" src="./assets/google-search-solar-right.webp" width="1600" height="950" fetchpriority="high" alt="Google Search results on the left and AI Overview on the right in the same window.">
+        <figcaption>Search results <span aria-hidden="true">·</span> AI Overview on the right</figcaption>
+      </figure>
+    </section>
+
+    <section class="comparison" id="demo" aria-labelledby="demo-title">
+      <div class="frame">
+        <div class="section-heading">
+          <h2 id="demo-title">Compare the layouts.</h2>
+          <p>Pick a search and switch between Google’s default and the views AltView adds.</p>
+        </div>
+        <figure class="demo" aria-label="Google Search layout screenshots">
           <div class="demo-bar">
             <div class="segments" role="group" aria-label="Search example" data-example-controls hidden>
               <button type="button" data-example-button="solar" aria-controls="example-solar" aria-pressed="false">Solar panels</button>
@@ -37,7 +63,7 @@
               <button type="button" data-example-button="curie" aria-controls="example-curie" aria-pressed="false">Marie Curie</button>
             </div>
             <div class="segments" role="group" aria-label="Search layout" data-layout-controls hidden>
-              <button type="button" data-layout="stacked" aria-pressed="false"><span class="layout-mark" aria-hidden="true"></span>Stacked</button>
+              <button type="button" data-layout="stacked" aria-pressed="false"><span class="layout-mark" aria-hidden="true"></span>Google default</button>
               <button type="button" data-layout="right" aria-pressed="false"><span class="layout-mark" aria-hidden="true"></span>Overview right</button>
               <button type="button" data-layout="left" aria-pressed="false"><span class="layout-mark" aria-hidden="true"></span>Overview left</button>
               <button type="button" data-layout="tools" aria-pressed="false">Tools dropdown</button>
@@ -54,13 +80,13 @@
                 <a href="./assets/google-search-solar-stacked.webp">
                   <img src="./assets/google-search-solar-stacked.webp" width="1600" height="950" loading="lazy"
                        alt="Google’s AI Overview and its source cards take up the first screen. The regular search results are farther down.">
-                  <span>View full-size screenshot <span class="capture-name">· Stacked</span></span>
+                  <span>View full-size screenshot <span class="capture-name">· Google default</span></span>
                 </a>
                 <p class="capture-note">Google’s AI Overview and its source cards take up the first screen. The regular search results are farther down.</p>
               </div>
               <div class="capture" id="solar-right" data-capture="right">
                 <a href="./assets/google-search-solar-right.webp">
-                  <img src="./assets/google-search-solar-right.webp" width="1600" height="950" fetchpriority="high"
+                  <img src="./assets/google-search-solar-right.webp" width="1600" height="950" loading="lazy"
                        alt="The same AI Overview sits to the right of the regular links and videos.">
                   <span>View full-size screenshot <span class="capture-name">· Overview right</span></span>
                 </a>
@@ -84,7 +110,7 @@
                 <a href="./assets/google-search-cats-stacked.webp">
                   <img src="./assets/google-search-cats-stacked.webp" width="1600" height="950" loading="lazy"
                        alt="Google places the AI Overview above the first regular result and People also ask.">
-                  <span>View full-size screenshot <span class="capture-name">· Stacked</span></span>
+                  <span>View full-size screenshot <span class="capture-name">· Google default</span></span>
                 </a>
                 <p class="capture-note">Google places the AI Overview above the first regular result and People also ask.</p>
               </div>
@@ -114,7 +140,7 @@
                 <a href="./assets/google-search-curie-stacked.webp">
                   <img src="./assets/google-search-curie-stacked.webp" width="1600" height="950" loading="lazy"
                        alt="Google’s biography cards, Wikipedia result and native Overview are in view. AI Overview is farther down.">
-                  <span>View full-size screenshot <span class="capture-name">· Stacked</span></span>
+                  <span>View full-size screenshot <span class="capture-name">· Google default</span></span>
                 </a>
                 <p class="capture-note">Google’s biography cards, Wikipedia result and native Overview are in view. AI Overview is farther down.</p>
               </div>
@@ -133,51 +159,56 @@
       </div>
     </section>
 
-    <section class="vision" id="vision" aria-labelledby="vision-title">
-      <div class="frame vision-grid">
-        <div class="vision-lead">
-          <h2 id="vision-title">A website’s default<br><em>is a starting point.</em></h2>
-          <p>A layout that helps you find your bearings on a first visit may feel crowded or slow once you know the site. Two people who use it every day can still want different things in view. AltView lets you choose how a supported page is arranged in your own browser, with the original layout always available.</p>
-        </div>
-        <dl class="audiences">
-          <div>
-            <dt>First visit</dt>
-            <dd>Understand what the site offers and find a clear place to start.</dd>
-          </div>
-          <div>
-            <dt>Occasional visit</dt>
-            <dd>Find a familiar answer or action without having to relearn the page.</dd>
-          </div>
-          <div>
-            <dt>Frequent visits</dt>
-            <dd>Keep more information in view or give the details you return to a more prominent place.</dd>
-          </div>
-        </dl>
+    <section class="search-options frame" aria-labelledby="options-title">
+      <div class="section-heading">
+        <h2 id="options-title">Make the layout work for you.</h2>
+      </div>
+      <div class="principles">
+        <article>
+          <span class="feature-icon feature-columns" aria-hidden="true"></span>
+          <h3>Choose a side</h3>
+          <p>When Google shows an AI Overview, put it to the left or right of the regular links.</p>
+        </article>
+        <article>
+          <span class="feature-icon feature-sections" aria-hidden="true"></span>
+          <h3>Move related sections</h3>
+          <p>Keep People also ask, videos, and related searches in the side column, under Tools, or in their original spots.</p>
+        </article>
+        <article>
+          <span class="feature-icon feature-density" aria-hidden="true"></span>
+          <h3>Adjust what fits</h3>
+          <p>Choose compact or native result text, show separate AI source cards, or give the side column more room.</p>
+        </article>
       </div>
     </section>
 
-    <section class="search-options frame" aria-labelledby="options-title">
-      <h2 id="options-title">Keep the overview and the links in view.</h2>
-      <p class="options-intro">When Google shows an AI Overview on the All tab, put it beside the regular results. Choose the left or right side, move related sections where they’re easier to reach, or switch back to Google’s layout. You can make these changes in AltView’s site preferences.</p>
-      <div class="principles">
-        <article>
-          <h3>Place the overview</h3>
-          <p>Choose which side holds Google’s AI Overview when it appears on a supported results page.</p>
-        </article>
-        <article>
-          <h3>Place extra sections</h3>
-          <p>Put People also ask, videos and related sections in the side column, in Tools dropdowns, or in their original positions.</p>
-        </article>
-        <article>
-          <h3>Adjust the density</h3>
-          <p>Choose compact or native result text, show or hide separate AI source cards, and give the side column more room.</p>
-        </article>
+    <section class="setup" id="setup" aria-labelledby="setup-title">
+      <div class="frame setup-grid">
+        <div>
+          <h2 id="setup-title">Try it on your next search.</h2>
+          <ol class="setup-steps">
+            <li><strong>Add AltView to desktop Chrome.</strong></li>
+            <li>Open Google’s <strong>All</strong> results tab in a wide window. Try a query where Google shows an AI Overview.</li>
+            <li>Open AltView from the Chrome toolbar to pick a side or turn off <strong>Alternate site view</strong> to restore Google’s layout.</li>
+          </ol>
+          <a class="button button-primary" href="https://chromewebstore.google.com/detail/altview/gkbbeahloooapjahkdhahpfdmpfidbem">Add to Chrome <span aria-hidden="true">↗</span></a>
+        </div>
+        <img class="settings-image" src="./assets/altview-settings.webp" width="1280" height="800" loading="lazy" alt="AltView’s Chrome side panel next to Google Search, with controls for AI Overview placement, extra sections, and text size.">
+      </div>
+    </section>
+
+    <section class="vision frame" id="vision" aria-labelledby="vision-title">
+      <h2 id="vision-title">A website’s default is a starting point.</h2>
+      <div>
+        <p>A site’s layout is designed for many people. Once you know your way around, you might want different things within reach. AltView gives you a say in how a site is arranged in your browser. Google Search is the first site it supports.</p>
+        <p>Layout changes happen in Chrome. AltView has no analytics and does not collect your searches.</p>
+        <a href="./privacy/">Read the privacy policy</a>
       </div>
     </section>
   </main>
   <footer class="site-footer frame">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AltView</a>
-    <p>An independent Chrome extension. Currently supports Google Search.</p>
+    <p>An independent Chrome extension.</p>
     <nav aria-label="Footer">
       <a href="./privacy/">Privacy</a>
       <a href="./support/">Support</a>
