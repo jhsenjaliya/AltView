@@ -467,3 +467,24 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: .8125rem; line-he
 .info-page a { color: var(--link); }
 .info-page table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 .info-page th, .info-page td { padding: 8px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+
+.blog-page .post-date { margin-bottom: 10px; color: var(--muted); font-size: .875rem; }
+.blog-page .post-intro { font-size: 1.125rem; color: var(--muted); }
+.blog-entry {
+  margin-top: 24px;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+.blog-entry h2 { margin-top: 0; }
+.blog-entry p:last-child { margin-bottom: 0; }
+.post-comparison { margin: 26px 0; }
+.post-screenshots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.post-screenshots p { margin-bottom: 6px; font-size: .875rem; font-weight: 650; }
+.post-screenshots a { display: block; }
+.post-screenshots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.blog-page .button-secondary { margin-top: 8px; white-space: normal; }
+@media (max-width: 560px) {
+  .post-screenshots { grid-template-columns: 1fr; }
+}
