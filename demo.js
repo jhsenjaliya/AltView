@@ -5,9 +5,9 @@ const exampleButtons = exampleControls.querySelectorAll("button");
 const layoutButtons = layoutControls.querySelectorAll("button");
 const examples = document.querySelectorAll("[data-example]");
 let selectedExample = examples[0];
-let selectedLayout = "right";
+let selectedLayout = selectedExample.dataset.defaultLayout || "right";
 
-function addImageComparison(fallback, before, afterLabel, id, onReady) {
+function addImageComparison(fallback, before, beforeLabel, afterLabel, id, onReady) {
   if (!window.juxtapose || document.getElementById(id)) {
     return;
   }
@@ -17,8 +17,9 @@ function addImageComparison(fallback, before, afterLabel, id, onReady) {
   const range = comparison.querySelector("input");
   const after = fallback.matches("img") ? fallback : fallback.querySelector("img");
   mount.id = id;
+  comparison.querySelector("[data-before-label]").textContent = beforeLabel;
   comparison.querySelector("[data-after-label]").textContent = afterLabel;
-  range.setAttribute("aria-label", `Compare Google default with ${afterLabel}`);
+  range.setAttribute("aria-label", `Compare ${beforeLabel} with ${afterLabel}`);
   fallback.before(comparison);
 
   new window.juxtapose.JXSlider(`#${id}`, [
@@ -42,7 +43,7 @@ function addImageComparison(fallback, before, afterLabel, id, onReady) {
           slider.handle.style.left = slider.leftImage.style.width = `${value}%`;
           slider.rightImage.style.width = `${100 - value}%`;
         }
-        range.setAttribute("aria-valuetext", `${value}% Google default, ${100 - value}% ${afterLabel}`);
+        range.setAttribute("aria-valuetext", `${value}% ${beforeLabel}, ${100 - value}% ${afterLabel}`);
       }
 
       range.addEventListener("input", updateReveal);
@@ -57,9 +58,12 @@ function addImageComparison(fallback, before, afterLabel, id, onReady) {
 function renderComparison(animate = false) {
   const captures = [...selectedExample.querySelectorAll("[data-capture]")];
   const captureByLayout = new Map(captures.map((capture) => [capture.dataset.capture, capture]));
+  const beforeLabel = selectedExample.dataset.beforeLabel || "Google default";
 
   if (!captureByLayout.has(selectedLayout)) {
-    selectedLayout = "right";
+    selectedLayout = selectedExample.dataset.defaultLayout
+      || captures.find((capture) => capture.dataset.capture !== "stacked")?.dataset.capture
+      || "stacked";
   }
 
   for (const example of examples) {
@@ -74,6 +78,12 @@ function renderComparison(animate = false) {
     const capture = captureByLayout.get(button.dataset.layout);
     button.hidden = !capture;
     button.setAttribute("aria-pressed", String(button.dataset.layout === selectedLayout));
+    if (button.dataset.layout === "stacked") {
+      const labelNode = button.querySelector("[data-default-button-label]");
+      if (labelNode) {
+        labelNode.textContent = beforeLabel;
+      }
+    }
     if (capture) {
       button.setAttribute("aria-controls", capture.id);
     } else {
@@ -91,7 +101,7 @@ function renderComparison(animate = false) {
     const capture = captureByLayout.get(selectedLayout);
     const defaultImage = captureByLayout.get("stacked").querySelector("img");
     const label = capture.querySelector(".capture-name").textContent.replace(/^·\s*/, "");
-    addImageComparison(capture.querySelector("a"), defaultImage, label, `${capture.id}-comparison`);
+    addImageComparison(capture.querySelector("a"), defaultImage, beforeLabel, label, `${capture.id}-comparison`);
   }
 }
 
@@ -111,7 +121,7 @@ for (const button of layoutButtons) {
 
 const hero = document.querySelector("[data-hero-comparison]");
 addImageComparison(hero.querySelector(".hero-image"), examples[0].querySelector('[data-capture="stacked"] img'),
-  "Overview right", "hero-image-comparison", () => {
+  "Google default", "Overview right", "hero-image-comparison", () => {
     hero.querySelector("[data-hero-fallback]").hidden = true;
     hero.querySelector("[data-hero-instruction]").hidden = false;
   });

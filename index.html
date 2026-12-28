@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6f0">
-  <meta name="description" content="AltView is a free Chrome extension that puts Google’s AI Overview beside the search results. Browse the extension source on GitHub.">
+  <meta name="description" content="AltView is a free Chrome extension that puts Google’s AI Overview beside your search results and lets you create custom layouts on sites like Reddit.">
   <meta property="og:title" content="AltView — Choose how you see the web">
-  <meta property="og:description" content="Choose how you see the web. See how AltView puts Google’s AI Overview and regular results side by side.">
+  <meta property="og:description" content="Choose how you see the web. Put Google’s AI Overview beside regular results, or create custom layouts on any site.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jhsenjaliya.github.io/AltView/">
   <meta property="og:image" content="https://jhsenjaliya.github.io/AltView/assets/google-search-solar-right.webp">
@@ -38,8 +38,8 @@
     <section class="hero frame" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true"></span> Free Chrome extension</p>
-        <h1 id="hero-title">See Google Search <em>your way.</em></h1>
-        <p class="hero-description">Put Google’s AI Overview beside the search results so you can read the summary and scan the links together. Pick the side that works for you.</p>
+        <h1 id="hero-title">See the web <em>your way.</em></h1>
+        <p class="hero-description">Put Google’s AI Overview beside your search results, or create custom layouts on sites like Reddit—hiding, moving, and resizing page blocks right in your browser.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="https://chromewebstore.google.com/detail/altview/gkbbeahloooapjahkdhahpfdmpfidbem"><img class="chrome-mark" src="./assets/chrome.svg" width="22" height="22" alt=""> Add to Chrome</a>
           <a class="button button-secondary" href="#demo">See it in action <span aria-hidden="true">↓</span></a>
@@ -64,25 +64,27 @@
       <div class="frame">
         <div class="section-heading">
           <h2 id="demo-title">Compare the layouts.</h2>
-          <p>Pick a search and an AltView layout. Drag the divider to compare it with Google’s default.</p>
+          <p>Pick an example and an AltView layout. Drag the divider to compare it with the site’s default.</p>
         </div>
-        <figure class="demo" aria-label="Google Search layout screenshots">
+        <figure class="demo" aria-label="AltView layout screenshots">
           <div class="demo-bar">
-            <div class="segments" role="group" aria-label="Search example" data-example-controls hidden>
+            <div class="segments" role="group" aria-label="Layout example" data-example-controls hidden>
               <button type="button" data-example-button="solar" aria-controls="example-solar" aria-pressed="false">Solar panels</button>
               <button type="button" data-example-button="cats" aria-controls="example-cats" aria-pressed="false">Cats</button>
               <button type="button" data-example-button="curie" aria-controls="example-curie" aria-pressed="false">Marie Curie</button>
+              <button type="button" data-example-button="reddit" aria-controls="example-reddit" aria-pressed="false">Reddit</button>
             </div>
-            <div class="segments" role="group" aria-label="Search layout" data-layout-controls hidden>
-              <button type="button" data-layout="stacked" aria-pressed="false"><span class="layout-mark" aria-hidden="true"></span>Google default</button>
+            <div class="segments" role="group" aria-label="Site layout" data-layout-controls hidden>
+              <button type="button" data-layout="stacked" aria-pressed="false"><span class="layout-mark" aria-hidden="true"></span><span data-default-button-label>Google default</span></button>
               <button type="button" data-layout="right" aria-pressed="false"><span class="layout-mark" aria-hidden="true"></span>Overview right</button>
               <button type="button" data-layout="left" aria-pressed="false"><span class="layout-mark" aria-hidden="true"></span>Overview left</button>
               <button type="button" data-layout="tools" aria-pressed="false">Tools dropdown</button>
+              <button type="button" data-layout="custom" aria-pressed="false"><span class="layout-mark" aria-hidden="true"></span>Custom layout</button>
             </div>
           </div>
 
           <div class="captures">
-            <section class="example" id="example-solar" data-example="solar" aria-labelledby="example-solar-title">
+            <section class="example" id="example-solar" data-example="solar" data-before-label="Google default" data-default-layout="right" aria-labelledby="example-solar-title">
               <div class="example-heading">
                 <h2 id="example-solar-title">How solar panels work</h2>
                 <a href="https://www.google.com/search?q=how+solar+panels+work&amp;hl=en">Open in Google</a>
@@ -112,7 +114,7 @@
                 <p class="capture-note">The AI Overview sits on the left. Regular links and videos are on the right.</p>
               </div>
             </section>
-            <section class="example" id="example-cats" data-example="cats" aria-labelledby="example-cats-title">
+            <section class="example" id="example-cats" data-example="cats" data-before-label="Google default" data-default-layout="right" aria-labelledby="example-cats-title">
               <div class="example-heading">
                 <h2 id="example-cats-title">Why do cats purr?</h2>
                 <a href="https://www.google.com/search?q=why+do+cats+purr&amp;hl=en">Open in Google</a>
@@ -142,7 +144,7 @@
                 <p class="capture-note">People also ask opens from the toolbar while the regular results remain visible.</p>
               </div>
             </section>
-            <section class="example" id="example-curie" data-example="curie" aria-labelledby="example-curie-title">
+            <section class="example" id="example-curie" data-example="curie" data-before-label="Google default" data-default-layout="right" aria-labelledby="example-curie-title">
               <div class="example-heading">
                 <h2 id="example-curie-title">Marie Curie</h2>
                 <a href="https://www.google.com/search?q=Marie+Curie&amp;hl=en">Open in Google</a>
@@ -164,8 +166,30 @@
                 <p class="capture-note">The biography cards remain above the columns. Wikipedia and NobelPrize.org links sit beside AI Overview.</p>
               </div>
             </section>
+            <section class="example" id="example-reddit" data-example="reddit" data-before-label="Reddit default" data-default-layout="custom" aria-labelledby="example-reddit-title">
+              <div class="example-heading">
+                <h2 id="example-reddit-title">Reddit home feed</h2>
+                <a href="https://www.reddit.com/">Open Reddit</a>
+              </div>
+              <div class="capture" id="reddit-stacked" data-capture="stacked">
+                <a href="./assets/reddit-home-default.webp">
+                  <img src="./assets/reddit-home-default.webp" width="1600" height="950" loading="lazy"
+                       alt="Reddit’s default desktop layout leaves wide empty margins beside a narrower feed and the Recent Posts sidebar.">
+                  <span>View full-size screenshot <span class="capture-name">· Reddit default</span></span>
+                </a>
+                <p class="capture-note">Reddit’s default desktop layout leaves wide empty margins beside a narrower feed and the Recent Posts sidebar.</p>
+              </div>
+              <div class="capture" id="reddit-custom" data-capture="custom">
+                <a href="./assets/reddit-home-custom.webp">
+                  <img src="./assets/reddit-home-custom.webp" width="1600" height="950" loading="lazy"
+                       alt="A custom AltView layout moves the Recent Posts sidebar into the right margin and widens the main feed to fill the reclaimed space.">
+                  <span>View full-size screenshot <span class="capture-name">· Custom layout</span></span>
+                </a>
+                <p class="capture-note">A custom AltView layout moves the Recent Posts sidebar into the right margin and widens the main feed to fill the reclaimed space.</p>
+              </div>
+            </section>
           </div>
-          <figcaption>Real Google Search screenshots at the same desktop window size. Results and AI Overview availability can vary. Comparison slider by <a href="https://juxtapose.knightlab.com/">Knight Lab’s JuxtaposeJS</a>.</figcaption>
+          <figcaption>Real desktop screenshots at the same window size. Results and page content can vary. Comparison slider by <a href="https://juxtapose.knightlab.com/">Knight Lab’s JuxtaposeJS</a>.</figcaption>
         </figure>
       </div>
     </section>
@@ -177,18 +201,33 @@
       <div class="principles">
         <article>
           <span class="feature-icon feature-columns" aria-hidden="true"></span>
-          <h3>Choose a side</h3>
-          <p>When Google shows an AI Overview, put it to the left or right of the regular links.</p>
+          <h3>Google Search, side by side</h3>
+          <p>Put Google’s AI Overview to the left or right of regular links, auto-expand collapsed overviews, and keep extra sections in the side column or under Tools.</p>
         </article>
         <article>
           <span class="feature-icon feature-sections" aria-hidden="true"></span>
-          <h3>Move related sections</h3>
-          <p>Keep People also ask, videos, and related searches in the side column, under Tools, or in their original spots.</p>
+          <h3>Quick search controls</h3>
+          <p>Reach the <strong>Any time</strong> filter and a hover menu for related searches right from Google’s top bar, with compact or native result text.</p>
+        </article>
+        <article>
+          <span class="feature-icon feature-custom" aria-hidden="true"></span>
+          <h3>Custom layouts on any site</h3>
+          <p>Visually hide, collapse, move, resize, or reorder blocks on sites like Reddit, and save your layout for one page, similar pages, or the whole site.</p>
+        </article>
+        <article>
+          <span class="feature-icon feature-heal" aria-hidden="true"></span>
+          <h3>Fast and self-healing</h3>
+          <p>Pre-paint CSS applies simple edits before the page renders, and local element fingerprints automatically repair layouts when a site updates its markup.</p>
         </article>
         <article>
           <span class="feature-icon feature-density" aria-hidden="true"></span>
-          <h3>Adjust what fits</h3>
-          <p>Choose compact or native result text, show separate AI source cards, or give the side column more room.</p>
+          <h3>On-device AI and advanced editing</h3>
+          <p>Preview layout ideas locally with Chrome’s built-in AI, or opt in to custom CSS and JavaScript when you want full control.</p>
+        </article>
+        <article>
+          <span class="feature-icon feature-safe" aria-hidden="true"></span>
+          <h3>Safe and reversible</h3>
+          <p>Switch back to <strong>Original View</strong> for any page or turn AltView off at any time without reloading. Share a layout via GitHub if you choose.</p>
         </article>
       </div>
     </section>
@@ -196,11 +235,11 @@
     <section class="setup" id="setup" aria-labelledby="setup-title">
       <div class="frame setup-grid">
         <div>
-          <h2 id="setup-title">Try it on your next search.</h2>
+          <h2 id="setup-title">Try it on Google or any site.</h2>
           <ol class="setup-steps">
             <li><strong>Add AltView to desktop Chrome.</strong></li>
-            <li>Open Google’s <strong>All</strong> results tab in a wide window. Try a query where Google shows an AI Overview.</li>
-            <li>Open AltView from the Chrome toolbar to pick a side or turn off <strong>Alternate site view</strong> to restore Google’s layout.</li>
+            <li>Open Google’s <strong>All</strong> results tab in a wide window to see the AI Overview beside your results—or visit a site like Reddit and click <strong>Create layout</strong>.</li>
+            <li>Open AltView from the Chrome toolbar to adjust Google’s layout, manage saved views, or switch back to <strong>Original View</strong> at any time.</li>
           </ol>
           <a class="button button-primary" href="https://chromewebstore.google.com/detail/altview/gkbbeahloooapjahkdhahpfdmpfidbem"><img class="chrome-mark" src="./assets/chrome.svg" width="22" height="22" alt=""> Add to Chrome</a>
         </div>
@@ -211,8 +250,8 @@
     <section class="vision frame" id="vision" aria-labelledby="vision-title">
       <h2 id="vision-title">A website’s default is a starting point.</h2>
       <div>
-        <p>A site’s layout is designed for many people. Once you know your way around, you might want different things within reach. AltView gives you a say in how a site is arranged in your browser. Google Search is the first site it supports.</p>
-        <p>Layout changes happen in Chrome. AltView has no analytics and does not collect your searches.</p>
+        <p>A site’s layout is designed for many people. Once you know your way around, you might want different things within reach. AltView gives you a say in how a site is arranged in your browser—with a built-in split view for Google Search and a visual layout editor for any website.</p>
+        <p>Layout changes happen locally in Chrome. AltView never collects your searches, full URLs, or page content. Anonymous diagnostic counts help fix site breakages and can be turned off at any time.</p>
         <a href="./privacy/">Read the privacy policy</a>
       </div>
     </section>
@@ -233,7 +272,7 @@
   <template id="image-comparison-template">
     <div class="image-comparison" hidden>
       <div class="comparison-labels" aria-hidden="true">
-        <span>Google default</span>
+        <span data-before-label>Google default</span>
         <span data-after-label></span>
       </div>
       <div class="comparison-viewport">

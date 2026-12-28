@@ -323,6 +323,7 @@ nav a:hover { text-decoration: underline; }
 }
 [data-layout="right"] .layout-mark::after { inset: 1px 1px 1px auto; width: 4px; height: auto; }
 [data-layout="left"] .layout-mark::after { inset: 1px auto 1px 1px; width: 4px; height: auto; }
+[data-layout="custom"] .layout-mark::after { inset: 1px 3px 1px 1px; width: auto; height: auto; }
 .captures {
   border: 1px solid var(--line);
   border-top: 0;
@@ -389,6 +390,13 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: .8125rem; line-he
 .feature-sections::before, .feature-sections::after, .feature-density::before, .feature-density::after { height: 5px; }
 .feature-sections::after, .feature-density::after { background: currentColor; }
 .feature-density::after { width: 75%; }
+.feature-custom::before { background: currentColor; }
+.feature-custom::after { border-style: dashed; }
+.feature-heal { grid-template-columns: 15px; }
+.feature-heal::before { height: 7px; background: currentColor; }
+.feature-heal::after { height: 3px; width: 65%; }
+.feature-safe::before { background: currentColor; height: 10px; }
+.feature-safe::after { height: 10px; }
 
 .setup { padding-block: clamp(42px, 6vw, 78px); background: var(--ink); color: var(--paper); }
 .setup :focus-visible { outline-color: var(--accent); }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6f0">
-  <meta name="description" content="Get help with AltView for Google Search.">
+  <meta name="description" content="Get help with AltView for Google Search and custom webpage layouts.">
   <title>Support | AltView</title>
   <link rel="icon" href="../assets/altview-icon.png" type="image/png">
   <link rel="stylesheet" href="../styles.css">
@@ -14,6 +14,7 @@
   <header class="site-header info-header frame">
     <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>AltView</a>
     <nav aria-label="Main">
+      <a href="../blog/">Blog</a>
       <a href="../privacy/">Privacy</a>
       <a href="../support/" aria-current="page">Support</a>
       <a class="header-source" href="https://github.com/jhsenjaliya/AltView_Extension" aria-label="View AltView extension source on GitHub">
@@ -25,16 +26,26 @@
   </header>
   <main class="info-page frame" id="main">
     <h1>AltView support</h1>
-    <p>Need help with the Chrome extension? Email <a href="mailto:jaysen@apache.org">jaysen@apache.org</a>.</p>
+    <p>Need help with the Chrome extension? Email <a href="mailto:jaysen@apache.org">jaysen@apache.org</a> or open an issue on <a href="https://github.com/jhsenjaliya/AltView_Extension/issues">GitHub</a>.</p>
+
     <h2>Nothing changed on Google</h2>
-    <p>Open the <strong>All</strong> results tab on Google and make sure <strong>Enabled</strong> and <strong>Alternate site view</strong> are on in AltView. Use a wide desktop window for the side-by-side view. Google decides whether to show an AI Overview for each search.</p>
+    <p>Open the <strong>All</strong> results tab on Google and make sure the top <strong>On/Off</strong> switch and the Google split view toggle are on in the AltView side panel. Use a wide desktop window for the side-by-side view. Google decides whether to show an AI Overview for each search.</p>
+
+    <h2>Move the AI Overview or return to the original layout</h2>
+    <p>Click the AltView toolbar icon and choose <strong>Left</strong> or <strong>Right</strong> under <strong>AI Overview</strong>. You can also toggle the quick <strong>Time filter menu</strong>, <strong>Related searches menu</strong>, and <strong>Auto-expand AI Overview</strong> from the same panel. Select <strong>Original View</strong> to restore the site’s default layout for the current page, or turn off the top <strong>On/Off</strong> switch to pause AltView everywhere without reloading.</p>
+
+    <h2>Create or manage a custom layout (such as Reddit)</h2>
+    <p>Open any webpage, click the AltView toolbar icon, and choose <strong>Create layout</strong>. Select a block on the page to hide, collapse, move, resize, reorder, or restyle it, then click <strong>Save</strong> to replay your layout automatically on future visits. You can switch between saved layouts and <strong>Original View</strong>, rename or delete saved views, or enable <strong>Advanced editing</strong> for custom CSS and JavaScript in the side panel.</p>
+
     <h2>There’s a “!” on the AltView icon</h2>
-    <p>AltView stepped back because it could not safely change the layout. You can reload the page to try again or send us a bug report.</p>
-    <h2>Move the AI Overview or return to Google’s layout</h2>
-    <p>Click the AltView toolbar icon and select <strong>Left</strong> or <strong>Right</strong> under <strong>Google Search AI Overview</strong>. Turn off <strong>Alternate site view</strong> to restore Google’s layout, or turn off <strong>Enabled</strong> to disable AltView.</p>
+    <p>AltView stepped back because it could not safely apply a layout after a page structure change. You can reload the page to try again, switch to <strong>Original View</strong>, or send us a bug report.</p>
+
+    <h2>Turn off diagnostic reporting</h2>
+    <p>AltView sends anonymous error codes and consolidated daily usage counts (never search queries, full URLs, or page content) to help fix site breakages. Open the AltView side panel and turn off <strong>Diagnostic reporting</strong> under <strong>General</strong> at any time.</p>
+
     <h2>Report a problem</h2>
-    <p>Include your Chrome and AltView versions, the Google domain, and what you expected to happen. An example search or screenshot can help if you’re comfortable sharing it. Remove personal details before sending a screenshot.</p>
-    <p>For how AltView handles search pages and settings, see the <a href="../privacy/">privacy policy</a>.</p>
+    <p>Include your Chrome and AltView versions, the website or Google domain, and what you expected to happen. An example search or screenshot can help if you’re comfortable sharing it. Remove personal details before sending a screenshot.</p>
+    <p>For how AltView handles pages, saved layouts, and settings, see the <a href="../privacy/">privacy policy</a>.</p>
   </main>
 </body>
 </html>
