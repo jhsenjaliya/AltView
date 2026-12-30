@@ -17,7 +17,7 @@
       <a href="../blog/">Blog</a>
       <a href="../privacy/" aria-current="page">Privacy</a>
       <a href="../support/">Support</a>
-      <a class="header-source" href="https://github.com/jhsenjaliya/AltView_Extension" aria-label="View AltView extension source on GitHub">
+      <a class="header-source" href="https://github.com/orbitto-apps/AltView_Extension" aria-label="View AltView extension source on GitHub">
         <img src="../assets/github.svg" width="20" height="20" alt="">
         <span>GitHub</span>
       </a>
@@ -26,9 +26,9 @@
   </header>
   <main class="info-page frame" id="main">
     <h1>AltView Privacy Policy</h1>
-    <p>Effective date: December 28, 2026</p>
+    <p>Effective date: December 29, 2026</p>
     <p>This policy covers the AltView Chrome extension, version 0.3.0 and later. It is published at
-    <a href="https://jhsenjaliya.github.io/AltView/privacy/">https://jhsenjaliya.github.io/AltView/privacy/</a>.</p>
+    <a href="https://orbitto-apps.github.io/AltView/privacy/">https://orbitto-apps.github.io/AltView/privacy/</a>.</p>
 
     <h2>Summary</h2>
     <p>AltView rearranges Google Search results and lets you create a personal layout for a webpage. It works inside your browser. AltView has no advertising or tracking and does not collect or sell your search queries, URLs, or page content. By default, it sends anonymous diagnostic error codes and consolidated daily usage counts to PostHog so site layout breakages can be detected and fixed; you can turn this off at any time in the Configuration Center. You can also choose to contribute a layout publicly through GitHub.</p>
@@ -36,7 +36,7 @@
     <h2>What AltView reads</h2>
     <ul>
       <li><strong>Google Search result pages.</strong> On Google Search domains only (for example <code>www.google.com</code> and Google&#39;s regional domains), AltView&#39;s content script reads the structure of the page — which elements are the AI Overview, the results and the extra sections, and their sizes — so it can move them into columns. When <strong>Local AI Overview</strong> is enabled and Chrome&#39;s on-device AI is available, AltView also reads the visible search query, top organic result titles/snippets, and People Also Ask questions on the page to synthesize an on-device overview and answer follow-up questions locally.</li>
-      <li><strong>Local search log and optional Chrome browsing history.</strong> While <strong>Local AI Overview</strong> is enabled (and outside Incognito windows), AltView keeps a bounded local search and click log (up to 500 entries or 90 days) in <code>chrome.storage.local</code> so your on-device overview can reflect recent research threads. If you explicitly opt into <strong>Use Chrome browsing history</strong> in the Configuration Center, AltView requests Chrome&#39;s optional <code>history</code> permission to search recent page titles locally for relevance. Neither the local search log nor your Chrome browsing history is ever synced or transmitted to any server. Both reading and writing history are disabled in Incognito windows.</li>
+      <li><strong>Local search log and optional Chrome browsing history.</strong> While <strong>Local AI Overview</strong> is enabled (and outside Incognito windows), AltView keeps a bounded local search and click log (up to 500 entries or 90 days) in <code>chrome.storage.local</code> so your on-device overview can reflect recent research threads. If you explicitly opt into <strong>Use history to improve results</strong> in the Configuration Center, AltView requests Chrome&#39;s optional <code>history</code> permission to search recent page titles locally for relevance. Neither the local search log nor your Chrome browsing history is ever synced or transmitted to any server. Both reading and writing history are disabled in Incognito windows.</li>
       <li><strong>Page authoring.</strong> The manifest declares access to HTTP and HTTPS pages. AltView reads rendered elements and visible headings to edit the page or restore its saved layout. Outside Reddit, the authoring script loads only when you start editing or revisit a saved URL.</li>
       <li><strong>AI enhancement requests.</strong> If you ask for an AI suggestion, the text you enter and the selected HTML tag are processed by Chrome’s on-device model. AltView does not send the request to a remote model or save the prompt. Any note you keep and save in a layout is included as local layout content.</li>
       <li><strong>The address of your active tab.</strong> The Configuration Center checks the current address to identify the supported site and page type. New layouts are stored under a local digest of the exact URL. The library keeps the site and path for each layout so you can browse saved layouts by website. It excludes URL query strings and fragments.</li>
@@ -60,8 +60,8 @@
         </tr>
         <tr>
           <td><code>chrome.storage.session</code></td>
-          <td>For a tab where AltView stepped back after a layout problem: a status name and reason code, used for the toolbar badge.</td>
-          <td>Nothing about the page is stored. Cleared when the tab loads a new page, closes, or the browser restarts.</td>
+          <td>For a tab where AltView stepped back after a layout problem: a status name and reason code used for the toolbar badge. When <strong>Local AI Overview</strong> caching is enabled (outside Incognito), it also caches up to 25 recent on-device overviews keyed by query and search tab (<code>All</code>, <code>News</code>, <code>Forums</code>, <code>Shopping</code>) for your configured TTL.</td>
+          <td>Nothing is sent off your device. Cleared when the browser restarts or when the TTL expires.</td>
         </tr>
       </tbody>
     </table>
@@ -85,7 +85,7 @@
       <li>Turn the layout off for Google with <strong>Search split view</strong>.</li>
       <li>Choose <strong>Original website</strong> to pause the layout for the current page, or use Chrome’s extension settings to control site access.</li>
       <li>Rename or delete saved layouts in the Configuration Center.</li>
-      <li>Turn off <strong>Local AI Overview</strong>, disconnect <strong>Use Chrome browsing history</strong>, or click <strong>Clear search history</strong> in the Configuration Center at any time.</li>
+      <li>Turn off <strong>Local AI Overview</strong>, turn off <strong>Use history to improve results</strong>, or click <strong>Clear search history</strong> in the Configuration Center at any time.</li>
       <li>Turn off <strong>Diagnostic reporting</strong> in the Configuration Center to stop all PostHog diagnostic and usage requests. PostHog reports never include search queries, browsing history, or AI prompts.</li>
       <li>Uninstall AltView to remove it and its local settings from your browser. If you use Chrome Sync, you can manage synced data in your Google Account’s Chrome Sync settings.</li>
     </ul>
